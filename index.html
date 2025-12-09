@@ -1,0 +1,1495 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Motos Elétricas com Financiamento Transparente | MotoCred</title>
+    <meta name="description" content="Financiamento transparente de motos e bicicletas elétricas para público 40+. Parcelas que cabem no bolso e atendimento respeitoso.">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #0b3a4a;
+            --secondary: #1f6f8b;
+            --accent: #2ca58d;
+            --success: #198754;
+            --warning: #c07f00;
+            --white: #ffffff;
+            --bg-light: #f5f7fa;
+            --bg-gradient: linear-gradient(135deg, #f0f4f8 0%, #e8f1f4 100%);
+            --text-dark: #1f2937;
+            --text-muted: #4b5563;
+            --border: #e5e7eb;
+            --shadow-sm: 0 2px 6px rgba(11, 58, 74, 0.08);
+            --shadow-md: 0 8px 20px rgba(11, 58, 74, 0.12);
+            --shadow-lg: 0 16px 36px rgba(11, 58, 74, 0.16);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--text-dark);
+            line-height: 1.75;
+            font-size: 18px;
+            overflow-x: hidden;
+            background: var(--bg-light);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: var(--bg-gradient);
+            padding: 70px 20px 80px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(0, 128, 128, 0.15), transparent 70%);
+            border-radius: 50%;
+            top: -200px;
+            right: -200px;
+            animation: float 20s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0); }
+            50% { transform: translate(30px, -30px); }
+        }
+
+        .hero-content {
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-size: 42px;
+            font-weight: 900;
+            color: var(--primary);
+            margin-bottom: 12px;
+            line-height: 1.2;
+            animation: slideDown 0.8s ease-out;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero p {
+            font-size: 20px;
+            color: var(--text-muted);
+            margin-bottom: 30px;
+            line-height: 1.7;
+            animation: fadeIn 1s ease-out 0.3s both;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .benefits-list {
+            list-style: none;
+            text-align: left;
+            max-width: 600px;
+            margin: 40px auto;
+            animation: fadeIn 1s ease-out 0.5s both;
+        }
+
+        .benefits-list li {
+            font-size: 17px;
+            color: var(--text-dark);
+            margin-bottom: 15px;
+            padding-left: 35px;
+            position: relative;
+        }
+
+        .benefits-list li::before {
+            content: '✅';
+            position: absolute;
+            left: 0;
+            font-size: 20px;
+        }
+
+        .cta-primary {
+            display: inline-block;
+            padding: 20px 50px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: var(--white);
+            font-size: 18px;
+            font-weight: 700;
+            text-decoration: none;
+            border-radius: 50px;
+            box-shadow: 0 10px 24px rgba(11, 58, 74, 0.25);
+            transition: all 0.3s ease;
+            margin-top: 20px;
+            animation: fadeIn 1s ease-out 0.7s both;
+        }
+
+        .cta-primary:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 51, 102, 0.4);
+        }
+
+        .cta-text {
+            font-size: 15px;
+            color: var(--text-muted);
+            margin-top: 15px;
+            animation: fadeIn 1s ease-out 0.9s both;
+        }
+
+        /* Container padrão */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Section padrão */
+        section {
+            padding: 80px 20px;
+        }
+
+        section h2 {
+            font-size: 38px;
+            font-weight: 800;
+            color: var(--primary);
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        section p.intro {
+            font-size: 18px;
+            color: var(--text-muted);
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 50px;
+            line-height: 1.7;
+        }
+
+        /* Why Us Section */
+        .why-us {
+            background: var(--white);
+        }
+
+        .why-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .why-card {
+            background: var(--bg-light);
+            padding: 35px 30px;
+            border-radius: 16px;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .why-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-md);
+            border-color: var(--secondary);
+        }
+
+        .why-card .icon {
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+
+        .why-card h3 {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 12px;
+        }
+
+        .why-card p {
+            font-size: 15px;
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+
+        /* How it Works */
+        .how-it-works {
+            background: var(--bg-gradient);
+        }
+
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin-top: 50px;
+        }
+
+        .step {
+            background: var(--white);
+            padding: 40px 30px;
+            border-radius: 16px;
+            box-shadow: var(--shadow-sm);
+            position: relative;
+            text-align: center;
+        }
+
+        .step-number {
+            position: absolute;
+            top: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: var(--white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            font-weight: 800;
+            box-shadow: 0 4px 12px rgba(0, 51, 102, 0.3);
+        }
+
+        .step h3 {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--primary);
+            margin: 20px 0 15px;
+        }
+
+        .step p {
+            font-size: 16px;
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+
+        /* Testimonials */
+        .testimonials {
+            background: var(--white);
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .testimonial-card {
+            background: var(--bg-light);
+            padding: 35px;
+            border-radius: 16px;
+            box-shadow: var(--shadow-sm);
+            transition: all 0.3s ease;
+            border-left: 4px solid var(--secondary);
+        }
+
+        .testimonial-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .testimonial-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .testimonial-avatar {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 24px;
+            font-weight: 700;
+            margin-right: 15px;
+        }
+
+        .testimonial-info h4 {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 3px;
+        }
+
+        .testimonial-info p {
+            font-size: 14px;
+            color: var(--text-muted);
+        }
+
+        .testimonial-text {
+            font-size: 15px;
+            color: var(--text-dark);
+            line-height: 1.7;
+            font-style: italic;
+        }
+
+        .testimonial-photo {
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            object-fit: cover;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .testimonial-highlight {
+            font-weight: 700;
+            color: var(--secondary);
+        }
+
+        /* FAQ */
+        .faq {
+            background: var(--bg-gradient);
+        }
+
+        .faq-list {
+            max-width: 900px;
+            margin: 50px auto 0;
+        }
+
+        .faq-item {
+            background: var(--white);
+            padding: 30px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .faq-item h3 {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 12px;
+        }
+
+        .faq-item p {
+            font-size: 16px;
+            color: var(--text-muted);
+            line-height: 1.7;
+        }
+
+        /* CTA Final */
+        .cta-final {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: var(--white);
+            text-align: center;
+            padding: 80px 20px;
+        }
+
+        .cta-final h2 {
+            font-size: 42px;
+            font-weight: 900;
+            color: var(--white);
+            margin-bottom: 20px;
+        }
+
+        .cta-final p {
+            font-size: 20px;
+            margin-bottom: 40px;
+            opacity: 0.95;
+        }
+
+        .cta-secondary {
+            display: inline-block;
+            padding: 20px 50px;
+            background: var(--white);
+            color: var(--primary);
+            font-size: 18px;
+            font-weight: 700;
+            text-decoration: none;
+            border-radius: 50px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .cta-secondary:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--text-dark);
+            color: var(--white);
+            text-align: center;
+            padding: 30px 20px;
+            font-size: 14px;
+        }
+
+        footer p {
+            opacity: 0.8;
+        }
+
+        /* WhatsApp Float Button */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 70px;
+            height: 70px;
+            background: #25D366;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 8px 24px rgba(37, 211, 102, 0.4);
+            z-index: 1000;
+            transition: all 0.3s ease;
+            animation: pulse 2s infinite;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+            box-shadow: 0 12px 32px rgba(37, 211, 102, 0.6);
+        }
+
+        .whatsapp-float svg {
+            width: 40px;
+            height: 40px;
+            fill: var(--white);
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                box-shadow: 0 8px 24px rgba(37, 211, 102, 0.4);
+            }
+            50% {
+                box-shadow: 0 8px 24px rgba(37, 211, 102, 0.8);
+            }
+        }
+
+        /* Products Section */
+        .products {
+            background: var(--bg-gradient);
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 40px;
+            margin-top: 50px;
+        }
+
+        .product-card {
+            background: var(--white);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .product-card.featured {
+            border: 3px solid var(--accent);
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: var(--white);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            z-index: 10;
+            box-shadow: 0 4px 12px rgba(0, 51, 102, 0.3);
+        }
+
+        .product-card.featured .product-badge {
+            background: linear-gradient(135deg, var(--warning), #fb923c);
+        }
+
+        .product-image {
+            background: linear-gradient(135deg, #e0f2f1, #f0f9ff);
+            height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+        @media (max-width: 480px) {
+            .product-image { height: 160px; }
+            .product-content { padding: 20px; }
+        }
+
+        .product-placeholder {
+            font-size: 80px;
+            opacity: 0.8;
+        }
+
+        .product-content {
+            padding: 30px;
+        }
+
+        .product-content h3 {
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 5px;
+        }
+
+        .product-brand {
+            font-size: 14px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+            font-weight: 500;
+        }
+
+        .product-specs {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-bottom: 25px;
+            padding: 20px;
+            background: var(--bg-light);
+            border-radius: 12px;
+        }
+
+        .spec-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .spec-icon {
+            font-size: 24px;
+            flex-shrink: 0;
+        }
+
+        .spec-info strong {
+            display: block;
+            font-size: 11px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .spec-info p {
+            font-size: 14px;
+            color: var(--text-dark);
+            font-weight: 700;
+            margin: 0;
+        }
+
+        .product-features {
+            margin-bottom: 25px;
+        }
+
+        .product-features h4 {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 12px;
+        }
+
+        .product-features ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .product-pricing {
+            margin-top: 15px;
+            padding: 16px 20px;
+            background: #f7fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+        }
+        .product-pricing h4 {
+            margin: 0 0 8px 0;
+            font-size: 16px;
+            color: var(--primary);
+            font-weight: 700;
+        }
+        .product-pricing ul {
+            margin: 0;
+            padding: 0;
+            list-style: none;
+            font-weight: 700;
+            color: var(--text-dark);
+        }
+
+        .product-features li {
+            font-size: 14px;
+            color: var(--text-dark);
+            margin-bottom: 8px;
+            padding-left: 5px;
+        }
+
+        .product-cta {
+            display: block;
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: var(--white);
+            text-align: center;
+            text-decoration: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 700;
+            transition: all 0.3s ease;
+            box-shadow: 0 6px 20px rgba(0, 51, 102, 0.3);
+        }
+
+        .product-cta:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 28px rgba(0, 51, 102, 0.4);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 32px;
+            }
+
+            .hero p {
+                font-size: 17px;
+            }
+
+            section h2 {
+                font-size: 28px;
+            }
+
+            .testimonials-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .product-specs {
+                grid-template-columns: 1fr;
+            }
+
+            .cta-final h2 {
+                font-size: 32px;
+            }
+
+            .whatsapp-float {
+                width: 60px;
+                height: 60px;
+                bottom: 20px;
+                right: 20px;
+            }
+
+            .whatsapp-float svg {
+                width: 32px;
+                height: 32px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <img src="./0100.jpg" alt="MotoCred" style="width:140px; display:block; margin:0 auto 20px; border-radius:12px; box-shadow: var(--shadow-sm);" loading="lazy">
+            <h1>Motos elétricas com financiamento transparente, pensado para 40+</h1>
+            <p class="cta-text">Parcelas que cabem no bolso, atendimento respeitoso e sem pegadinhas.</p>
+            <p>Ajudamos você a sair do transporte caro e cansativo para uma <strong>moto elétrica econômica</strong>, com um financiamento <strong>claro, explicado passo a passo</strong> e parcelas dentro da sua realidade. Tudo começando por uma conversa rápida no WhatsApp.</p>
+            
+            <ul class="benefits-list">
+                <li>Simulação rápida pelo WhatsApp, sem compromisso</li>
+                <li>Parcelas planejadas de acordo com a sua renda</li>
+                <li>Atendemos assalariados, MEI, autônomos e aposentados</li>
+                <li>Economia em combustível e manutenção todos os meses</li>
+                <li>Nada de "letrinha miúda": você entende tudo antes de assinar</li>
+            </ul>
+
+            <p class="cta-text">Fale agora com um especialista e descubra se a moto elétrica cabe no seu orçamento ainda este mês.</p>
+            
+            <a href="https://wa.me/5515997392017?text=Olá,%20vi%20a%20página%20de%20motos%20elétricas%20e%20quero%20fazer%20uma%20simulação%20de%20financiamento." class="cta-primary" target="_blank">
+                👉 Quero simular minha moto pelo WhatsApp
+            </a>
+        </div>
+    </section>
+
+    
+
+    <!-- Why Us Section -->
+    <section class="why-us">
+        <div class="container">
+            <h2>Por que tanta gente entre 40 e 70 anos está trocando para a moto elétrica com a nossa ajuda?</h2>
+            <p class="intro">Quem nos procura não quer milagre. Quer <strong>respeito, clareza e segurança</strong>. Por isso, nosso crédito para moto elétrica foi pensado para quem não pode brincar com dinheiro e não quer cair em financiamento confuso.</p>
+
+            <div class="why-grid">
+                <div class="why-card">
+                    <div class="icon">🔍</div>
+                    <h3>Transparência total</h3>
+                    <p>Você vê o valor final, juros e parcelas antes de decidir.</p>
+                </div>
+                <div class="why-card">
+                    <div class="icon">🧮</div>
+                    <h3>Simulações realistas</h3>
+                    <p>Montamos a parcela em cima do que você realmente pode pagar.</p>
+                </div>
+                <div class="why-card">
+                    <div class="icon">🤝</div>
+                    <h3>Atendimento humano</h3>
+                    <p>Nada de robô empurrando oferta; você fala direto com consultor pelo WhatsApp.</p>
+                </div>
+                <div class="why-card">
+                    <div class="icon">📄</div>
+                    <h3>Crédito responsável</h3>
+                    <p>Se a parcela ficar pesada, a gente fala a verdade, em vez de forçar o contrato.</p>
+                </div>
+                <div class="why-card">
+                    <div class="icon">⚡</div>
+                    <h3>Motos econômicas</h3>
+                    <p>Pensadas para quem quer gastar menos com combustível e manutenção.</p>
+                </div>
+                <div class="why-card">
+                    <div class="icon">✅</div>
+                    <h3>Processo simplificado</h3>
+                    <p>Tudo pelo WhatsApp, sem burocracia desnecessária.</p>
+                </div>
+            <div class="products-grid">
+                <!-- Produto 1 -->
+                <div class="product-card">
+                    <div class="product-badge">Bicicleta Elétrica</div>
+                    <div class="product-image">
+                        <img src="./xxx7.jpg" alt="Bicicleta Elétrica V8 Max 1000W" style="border-radius:12px;" width="320" height="200" loading="lazy">
+                    </div>
+                    <div class="product-content">
+                        <h3>Bicicleta Elétrica V8 Max 1000W</h3>
+                        <p class="product-brand">Klosh</p>
+                        <p class="product-desc">Modelo robusto com pneus grossos, ideal para cidade, estradas leves e terrenos irregulares. Forte, confortável e econômica.</p>
+                        
+                        <div class="product-specs">
+                            <div class="spec-item">
+                                <span class="spec-icon">⚡</span>
+                                <div class="spec-info">
+                                    <strong>Potência</strong>
+                                    <p>1000W</p>
+                                </div>
+                            </div>
+                            <div class="spec-item">
+                                <span class="spec-icon">🔋</span>
+                                <div class="spec-info">
+                                    <strong>Bateria</strong>
+                                    <p>Lítio removível</p>
+                                </div>
+                            </div>
+                            <div class="spec-item">
+                                <span class="spec-icon">📏</span>
+                                <div class="spec-info">
+                                    <strong>Autonomia</strong>
+                                    <p>~45 km</p>
+                                </div>
+                            </div>
+                            <div class="spec-item">
+                                <span class="spec-icon">💨</span>
+                                <div class="spec-info">
+                                    <strong>Velocidade</strong>
+                                    <p>25–45 km/h</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="product-features">
+                            <h4>Características:</h4>
+                            <ul>
+                                <li>✓ Motor 1000W</li>
+                                <li>✓ Bateria 48V 15Ah ou 48V 20Ah</li>
+                                <li>✓ Autonomia aproximada de 45 km</li>
+                                <li>✓ Velocidade máxima 45–55 km/h</li>
+                                <li>✓ Pneus grossos estilo fat bike</li>
+                                <li>✓ Freios a disco dianteiro e traseiro</li>
+                                <li>✓ Quadro reforçado com banco longo</li>
+                                <li>✓ Recarga em 6–8 horas</li>
+                                <li>✓ Farol LED e painel digital</li>
+                                <li>✓ Bateria removível e motor traseiro brushless</li>
+                                <li>✓ Suspensão dianteira</li>
+                            </ul>
+                        </div>
+
+                        <div class="product-pricing">
+                            <h4>Promoção (-40%)</h4>
+                            <ul>
+                                <li>✓ R$ 4.500,00</li>
+                            </ul>
+                        </div>
+
+                        <a href="https://wa.me/5515997392017?text=Olá,%20tenho%20interesse%20na%20bicicleta%20elétrica%20V8%20Max%20Mountain%20Preto%20Klosh%201000W.%20Gostaria%20de%20fazer%20uma%20simulação%20de%20financiamento." class="product-cta" target="_blank">
+                            💬 Quero esta bike pelo WhatsApp
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Produto 2 -->
+                <div class="product-card">
+                    <div class="product-badge">Bicicleta Elétrica</div>
+                    <div class="product-image">
+                        <img src="./xxx8.jpg" alt="Bicicleta Elétrica Klosh 500W" style="border-radius:12px;" width="320" height="200" loading="lazy">
+                    </div>
+                    <div class="product-content">
+                        <h3>Bicicleta Elétrica Klosh 500W</h3>
+                        <p class="product-brand">Klosh</p>
+                        <p class="product-desc">Bicicleta elétrica leve para uso urbano diário, compacta e econômica.</p>
+                        
+                        <div class="product-specs">
+                            <div class="spec-item">
+                                <span class="spec-icon">⚡</span>
+                                <div class="spec-info">
+                                    <strong>Potência</strong>
+                                    <p>500W</p>
+                                </div>
+                            </div>
+                            <div class="spec-item">
+                                <span class="spec-icon">🔋</span>
+                                <div class="spec-info">
+                                    <strong>Bateria</strong>
+                                    <p>48V lítio (removível)</p>
+                                </div>
+                            </div>
+                            <div class="spec-item">
+                                <span class="spec-icon">📏</span>
+                                <div class="spec-info">
+                                    <strong>Autonomia</strong>
+                                    <p>35–45 km</p>
+                                </div>
+                            </div>
+                            <div class="spec-item">
+                                <span class="spec-icon">💨</span>
+                                <div class="spec-info">
+                                    <strong>Velocidade</strong>
+                                    <p>28–32 km/h</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="product-features">
+                            <h4>Características:</h4>
+                            <ul>
+                                <li>✓ Motor 500W</li>
+                                <li>✓ Bateria 48V lítio (removível)</li>
+                                <li>✓ Autonomia 35–45 km</li>
+                                <li>✓ Velocidade 28–32 km/h</li>
+                                <li>✓ Freios: tambor ou disco</li>
+                                <li>✓ Tempo de recarga 6–8 h</li>
+                                <li>✓ Pneus aro 22/24 reforçados</li>
+                                <li>✓ Farol LED e painel digital</li>
+                                <li>✓ Suspensão dianteira e traseira</li>
+                                <li>✓ Peso ~55 kg; carga 140–150 kg</li>
+                                <li>✓ Extras: bagageiro, buzina, alarme</li>
+                            </ul>
+                        </div>
+
+                        <div class="product-pricing">
+                            <h4>Promoção (-40%)</h4>
+                            <ul>
+                                <li>✓ R$ 2.400,00</li>
+                            </ul>
+                        </div>
+
+                        <a href="https://wa.me/5515997392017?text=Olá,%20tenho%20interesse%20na%20bicicleta%20elétrica%20Klosh%20500W.%20Gostaria%20de%20fazer%20uma%20simulação%20de%20financiamento." class="product-cta" target="_blank">
+                            💬 Quero esta bike pelo WhatsApp
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Produto 3 -->
+                <div class="product-card featured">
+                    <div class="product-badge featured-badge">Scooter Elétrica</div>
+                    <div class="product-image">
+                        <img src="./xxx6.jpg" alt="Citycoco 2000W" style="border-radius:12px;" width="320" height="200" loading="lazy">
+                    </div>
+                    <div class="product-content">
+                        <h3>Citycoco 2000W</h3>
+                        <p class="product-brand">Scooter Elétrica</p>
+                        <p class="product-desc">Scooter estilo Harley elétrica, com pneus largos, ótimo conforto e visual marcante. Ideal para lazer, cidade e pequenos trajetos.</p>
+                        
+                        <div class="product-specs">
+                            <div class="spec-item">
+                                <span class="spec-icon">⚡</span>
+                                <div class="spec-info">
+                                    <strong>Potência</strong>
+                                    <p>2000W</p>
+                                </div>
+                            </div>
+                            <div class="spec-item">
+                                <span class="spec-icon">🔋</span>
+                                <div class="spec-info">
+                                    <strong>Bateria</strong>
+                                    <p>Lítio 24Ah</p>
+                                </div>
+                            </div>
+                            <div class="spec-item">
+                                <span class="spec-icon">📏</span>
+                                <div class="spec-info">
+                                    <strong>Autonomia</strong>
+                                    <p>40–80 km</p>
+                                </div>
+                            </div>
+                            <div class="spec-item">
+                                <span class="spec-icon">💨</span>
+                                <div class="spec-info">
+                                    <strong>Velocidade</strong>
+                                    <p>45–70 km/h</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="product-features">
+                            <h4>Características:</h4>
+                            <ul>
+                                <li>✓ Motor 2.000W</li>
+                                <li>✓ Bateria lítio 24Ah</li>
+                                <li>✓ Autonomia 40–80 km</li>
+                                <li>✓ Velocidade 45–70 km/h</li>
+                                <li>✓ Pneus largos tipo Citycoco</li>
+                                <li>✓ Chassi reforçado</li>
+                                <li>✓ Freios a disco (algumas versões tambor)</li>
+                                <li>✓ Assento duplo, conforto elevado</li>
+                                <li>✓ Farol LED e painel digital</li>
+                            </ul>
+                        </div>
+
+                        <div class="product-pricing">
+                            <h4>Promoção (-40%)</h4>
+                            <ul>
+                                <li>✓ R$ 4.800,00</li>
+                            </ul>
+                        </div>
+
+                        <a href="https://wa.me/5515997392017?text=Olá,%20tenho%20interesse%20na%20Scooter%20Elétrica%20City%20Coco%202000%20com%20bateria%20de%20lítio%2024Ah.%20Gostaria%20de%20fazer%20uma%20simulação%20de%20financiamento." class="product-cta" target="_blank">
+                            💬 Quero esta scooter pelo WhatsApp
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Produto 4 -->
+                <div class="product-card">
+                    <div class="product-badge">Scooter Elétrica</div>
+                    <div class="product-image">
+                        <img src="./xxx1.jpg" alt="VMoto Super Soco CPx" style="border-radius:12px;" width="320" height="200" loading="lazy">
+                    </div>
+                    <div class="product-content">
+                        <h3>VMoto Super Soco CPx</h3>
+                        <p class="product-brand">VMoto Super Soco</p>
+                        <p class="product-desc">Scooter elétrica de alta performance para uso urbano e deslocamentos longos, com ótimo torque, bateria removível e tecnologia moderna.</p>
+
+                        <div class="product-specs">
+                            <div class="spec-item">
+                                <span class="spec-icon">⚡</span>
+                                <div class="spec-info">
+                                    <strong>Potência</strong>
+                                    <p>~4.000W (≈4,9 kW pico)</p>
+                                </div>
+                            </div>
+                            <div class="spec-item">
+                                <span class="spec-icon">🔋</span>
+                                <div class="spec-info">
+                                    <strong>Bateria</strong>
+                                    <p>Lítio removível 60V</p>
+                                </div>
+                            </div>
+                            <div class="spec-item">
+                                <span class="spec-icon">📏</span>
+                                <div class="spec-info">
+                                    <strong>Autonomia</strong>
+                                    <p>75 km (1) / 140 km (2)</p>
+                                </div>
+                            </div>
+                            <div class="spec-item">
+                                <span class="spec-icon">💨</span>
+                                <div class="spec-info">
+                                    <strong>Velocidade</strong>
+                                    <p>85–95 km/h</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="product-features">
+                            <h4>Características:</h4>
+                            <ul>
+                                <li>✓ Rodas 16" dianteira / 14" traseira</li>
+                                <li>✓ Freios a disco</li>
+                                <li>✓ Painel digital LCD</li>
+                                <li>✓ Iluminação full LED</li>
+                                <li>✓ Porta USB</li>
+                                <li>✓ Modos de condução</li>
+                            </ul>
+                        </div>
+
+                        <div class="product-pricing">
+                            <h4>Promoção (-40%)</h4>
+                            <ul>
+                                <li>✓ R$ 24.000,00 (1 bateria) / R$ 32.400,00 (2 baterias)</li>
+                            </ul>
+                        </div>
+
+                        <a href="https://wa.me/5515997392017?text=Olá,%20tenho%20interesse%20na%20VMoto%20Super%20Soco%20CPx.%20Gostaria%20de%20fazer%20uma%20simulação%20de%20financiamento." class="product-cta" target="_blank">
+                            💬 Quero esta scooter pelo WhatsApp
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Produto 5 -->
+                <div class="product-card">
+                    <div class="product-badge">Scooter Elétrica</div>
+                    <div class="product-image">
+                        <img src="./xxx2.jpg" alt="i/GCX S8" style="border-radius:12px;" width="320" height="200" loading="lazy">
+                    </div>
+                    <div class="product-content">
+                        <h3>i/GCX S8</h3>
+                        <p class="product-brand">i/GCX</p>
+                        <p class="product-desc">Scooter elétrica leve e econômica, ideal para percursos curtos. Compacta, prática e com manutenção barata.</p>
+
+                        <div class="product-specs">
+                            <div class="spec-item">
+                                <span class="spec-icon">⚡</span>
+                                <div class="spec-info">
+                                    <strong>Potência</strong>
+                                    <p>Baixa potência</p>
+                                </div>
+                            </div>
+                            <div class="spec-item">
+                                <span class="spec-icon">🔋</span>
+                                <div class="spec-info">
+                                    <strong>Bateria</strong>
+                                    <p>48V lítio removível</p>
+                                </div>
+                            </div>
+                            <div class="spec-item">
+                                <span class="spec-icon">📏</span>
+                                <div class="spec-info">
+                                    <strong>Autonomia</strong>
+                                    <p>30–45 km</p>
+                                </div>
+                            </div>
+                            <div class="spec-item">
+                                <span class="spec-icon">💨</span>
+                                <div class="spec-info">
+                                    <strong>Velocidade</strong>
+                                    <p>25–40 km/h</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="product-features">
+                            <h4>Características:</h4>
+                            <ul>
+                                <li>✓ Estrutura compacta e leve</li>
+                                <li>✓ Freios tambor ou disco</li>
+                                <li>✓ Iluminação LED</li>
+                                <li>✓ Baixo consumo, silenciosa</li>
+                            </ul>
+                        </div>
+
+                        <div class="product-pricing">
+                            <h4>Promoção (-40%)</h4>
+                            <ul>
+                                <li>✓ R$ 9.000,00</li>
+                            </ul>
+                        </div>
+
+                        <a href="https://wa.me/5515997392017?text=Olá,%20tenho%20interesse%20na%20scooter%20elétrica%20i%2FGCX%20S8.%20Gostaria%20de%20fazer%20uma%20simulação%20de%20financiamento." class="product-cta" target="_blank">
+                            💬 Quero esta scooter pelo WhatsApp
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Produto 6 -->
+                <div class="product-card">
+                    <div class="product-badge">Moto Elétrica</div>
+                    <div class="product-image">
+                        <img src="./xxx3.jpg" alt="Watts W125" style="border-radius:12px;" width="320" height="200" loading="lazy">
+                    </div>
+                    <div class="product-content">
+                        <h3>Watts W125</h3>
+                        <p class="product-brand">Watts</p>
+                        <p class="product-desc">Desempenho urbano com aceleração forte, painel completo e alta eficiência para o dia a dia.</p>
+
+                        <div class="product-specs">
+                            <div class="spec-item">
+                                <span class="spec-icon">⚡</span>
+                                <div class="spec-info">
+                                    <strong>Potência</strong>
+                                    <p>3.000W</p>
+                                </div>
+                            </div>
+                            <div class="spec-item">
+                                <span class="spec-icon">🔋</span>
+                                <div class="spec-info">
+                                    <strong>Bateria</strong>
+                                    <p>72V lítio removível</p>
+                                </div>
+                            </div>
+                            <div class="spec-item">
+                                <span class="spec-icon">📏</span>
+                                <div class="spec-info">
+                                    <strong>Autonomia</strong>
+                                    <p>70–80 km</p>
+                                </div>
+                            </div>
+                            <div class="spec-item">
+                                <span class="spec-icon">💨</span>
+                                <div class="spec-info">
+                                    <strong>Velocidade</strong>
+                                    <p>85–95 km/h</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="product-features">
+                            <h4>Características:</h4>
+                            <ul>
+                                <li>✓ Freios a disco (CBS)</li>
+                                <li>✓ Painel digital</li>
+                                <li>✓ Suspensão dianteira invertida</li>
+                                <li>✓ Função ré, modos de pilotagem</li>
+                            </ul>
+                        </div>
+
+                        <div class="product-pricing">
+                            <h4>Promoção (-40%)</h4>
+                            <ul>
+                                <li>✓ R$ 12.000,00 (1 bateria) / R$ 15.000,00 (2 baterias)</li>
+                            </ul>
+                        </div>
+
+                        <a href="https://wa.me/5515997392017?text=Olá,%20tenho%20interesse%20na%20Watts%20W125.%20Gostaria%20de%20fazer%20uma%20simulação%20de%20financiamento." class="product-cta" target="_blank">
+                            💬 Quero esta moto pelo WhatsApp
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Produto 7 -->
+                <div class="product-card">
+                    <div class="product-badge">Moto Elétrica</div>
+                    <div class="product-image">
+                        <img src="./xxx4.jpg" alt="Shineray SHE-S" style="border-radius:12px;" width="320" height="200" loading="lazy">
+                    </div>
+                    <div class="product-content">
+                        <h3>Shineray SHE-S</h3>
+                        <p class="product-brand">Shineray</p>
+                        <p class="product-desc">Forte, econômica e ideal para uso diário na cidade, com boa autonomia e tecnologia.</p>
+
+                        <div class="product-specs">
+                            <div class="spec-item">
+                                <span class="spec-icon">⚡</span>
+                                <div class="spec-info">
+                                    <strong>Potência</strong>
+                                    <p>3.000W</p>
+                                </div>
+                            </div>
+                            <div class="spec-item">
+                                <span class="spec-icon">🔋</span>
+                                <div class="spec-info">
+                                    <strong>Bateria</strong>
+                                    <p>Lítio removível</p>
+                                </div>
+                            </div>
+                            <div class="spec-item">
+                                <span class="spec-icon">📏</span>
+                                <div class="spec-info">
+                                    <strong>Autonomia</strong>
+                                    <p>70–85 km</p>
+                                </div>
+                            </div>
+                            <div class="spec-item">
+                                <span class="spec-icon">💨</span>
+                                <div class="spec-info">
+                                    <strong>Velocidade</strong>
+                                    <p>70–80 km/h</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="product-features">
+                            <h4>Características:</h4>
+                            <ul>
+                                <li>✓ Freio a disco</li>
+                                <li>✓ Painel digital</li>
+                                <li>✓ Iluminação LED</li>
+                                <li>✓ Boa estabilidade e baixo custo de uso</li>
+                            </ul>
+                        </div>
+
+                        <div class="product-pricing">
+                            <h4>Promoção (-40%)</h4>
+                            <ul>
+                                <li>✓ R$ 6.600,00</li>
+                            </ul>
+                        </div>
+
+                        <a href="https://wa.me/5515997392017?text=Olá,%20tenho%20interesse%20na%20Shineray%20SHE-S.%20Gostaria%20de%20fazer%20uma%20simulação%20de%20financiamento." class="product-cta" target="_blank">
+                            💬 Quero esta moto pelo WhatsApp
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Produto 8 -->
+                <div class="product-card">
+                    <div class="product-badge">Moto Elétrica</div>
+                    <div class="product-image">
+                        <img src="./xxx5.jpg" alt="Watts W160S" style="border-radius:12px;" width="320" height="200" loading="lazy">
+                    </div>
+                    <div class="product-content">
+                        <h3>Watts W160S</h3>
+                        <p class="product-brand">Watts</p>
+                        <p class="product-desc">Uma das motos elétricas mais potentes do Brasil, com excelente aceleração e ótima autonomia.</p>
+
+                        <div class="product-specs">
+                            <div class="spec-item">
+                                <span class="spec-icon">⚡</span>
+                                <div class="spec-info">
+                                    <strong>Potência</strong>
+                                    <p>Até 10.000W</p>
+                                </div>
+                            </div>
+                            <div class="spec-item">
+                                <span class="spec-icon">🔋</span>
+                                <div class="spec-info">
+                                    <strong>Bateria</strong>
+                                    <p>72V lítio removível</p>
+                                </div>
+                            </div>
+                            <div class="spec-item">
+                                <span class="spec-icon">📏</span>
+                                <div class="spec-info">
+                                    <strong>Autonomia</strong>
+                                    <p>90 km (1) / 170–190 km (2)</p>
+                                </div>
+                            </div>
+                            <div class="spec-item">
+                                <span class="spec-icon">💨</span>
+                                <div class="spec-info">
+                                    <strong>Velocidade</strong>
+                                    <p>100–120 km/h</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="product-features">
+                            <h4>Características:</h4>
+                            <ul>
+                                <li>✓ Freios a disco</li>
+                                <li>✓ Iluminação LED</li>
+                                <li>✓ Design esportivo, forte torque</li>
+                            </ul>
+                        </div>
+
+                        <div class="product-pricing">
+                            <h4>Promoção (-40%)</h4>
+                            <ul>
+                                <li>✓ R$ 15.600,00</li>
+                            </ul>
+                        </div>
+
+                        <a href="https://wa.me/5515997392017?text=Olá,%20tenho%20interesse%20na%20Watts%20W160S.%20Gostaria%20de%20fazer%20uma%20simulação%20de%20financiamento." class="product-cta" target="_blank">
+                            💬 Quero esta moto pelo WhatsApp
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div style="text-align: center; margin-top: 60px; padding: 40px; background: var(--white); border-radius: 16px; box-shadow: var(--shadow-sm);">
+                <h3 style="font-size: 24px; color: var(--primary); margin-bottom: 15px;">Não encontrou o modelo ideal?</h3>
+                <p style="font-size: 17px; color: var(--text-muted); margin-bottom: 25px;">Fale com nossa equipe e descubra outras opções disponíveis com financiamento facilitado!</p>
+                <a href="https://wa.me/5515997392017?text=Olá,%20gostaria%20de%20conhecer%20outros%20modelos%20de%20motos%20e%20bicicletas%20elétricas%20disponíveis." class="cta-primary" target="_blank">
+                    💬 Ver mais modelos no WhatsApp
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="testimonials">
+        <div class="container">
+            <h2>Histórias reais de quem decidiu confiar na gente</h2>
+            <p class="intro">Nossos clientes não estão atrás de luxo. Estão atrás de <strong>tranquilidade</strong>: ir e voltar do trabalho com segurança, economizar todo mês e ter certeza de que o financiamento não vai virar um pesadelo. Leia alguns depoimentos de pessoas entre <strong>40 e 70 anos</strong> que toparam dar esse passo com a nossa ajuda.</p>
+
+            <div class="testimonials-grid">
+                <!-- Depoimento 1 -->
+                <div class="testimonial-card">
+                    <div class="testimonial-header">
+                        <img src="m25.jpg" alt="Ana Paula" class="testimonial-photo" loading="lazy">
+                        <div class="testimonial-info">
+                            <h4>Ana Paula, 44 anos</h4>
+                            <p>Atendente de farmácia – Sorocaba (SP)</p>
+                        </div>
+                    </div>
+                    <div class="testimonial-text">
+                        "Eu pegava dois ônibus para chegar no trabalho e ainda vivia preocupada com horário e segurança no ponto. Sempre quis uma moto, mas morria de medo de financiamento, porque ganho pouco e não podia errar. Quando conheci a empresa, achei que iam dizer que meu salário era baixo demais. Mas foi o contrário: me explicaram com calma como funcionava o crédito, ouviram quanto eu realmente podia pagar por mês e montaram uma simulação em cima disso. Não teve empurrão de parcela alta, nem conversa enrolada. Hoje vou e volto do trabalho com minha moto elétrica, chego mais rápido, gasto muito menos do que eu gastava com ônibus e ainda me sinto segura por saber exatamente quanto pago e até quando. O que me fez fechar negócio foi a <span class="testimonial-highlight">transparência</span>. Senti que estavam cuidando do meu dinheiro como se fosse deles."
+                    </div>
+                </div>
+
+                <!-- Depoimento 2 -->
+                <div class="testimonial-card">
+                    <div class="testimonial-header">
+                        <img src="hh11.jpg" alt="João Batista" class="testimonial-photo" loading="lazy">
+                        <div class="testimonial-info">
+                            <h4>João Batista, 58 anos</h4>
+                            <p>Aposentado – Fortaleza (CE)</p>
+                        </div>
+                    </div>
+                    <div class="testimonial-text">
+                        "Depois de me aposentar, eu queria algo que me desse liberdade de ir à praia, visitar amigos, resolver banco, mercado… sem depender de ninguém. Carro para mim já não fazia sentido, muito gasto. Vi as motos elétricas, mas pensei: 'isso deve ser caro demais e difícil de financiar'. Procurei a empresa mais para tirar dúvida do que para comprar. Saí de lá decidido. Eles me mostraram o valor final do financiamento, sem esconder taxa, sem letrinha miúda. Fizeram questão de me explicar cada parte, até eu entender. Eu não me senti um número, me senti respeitado. Hoje tenho minha moto elétrica, silenciosa, econômica, não gasto quase nada com manutenção e carregamento. E, o mais importante: a parcela cabe direitinho na minha aposentadoria, sem aperto. Não é só a moto, é a sensação de ter feito um negócio <span class="testimonial-highlight">honesto e seguro</span>."
+                    </div>
+                </div>
+
+                <!-- Depoimento 3 -->
+                <div class="testimonial-card">
+                    <div class="testimonial-header">
+                        <img src="m24.jpg" alt="Rita de Cássia" class="testimonial-photo" loading="lazy">
+                        <div class="testimonial-info">
+                            <h4>Rita de Cássia, 50 anos</h4>
+                            <p>Cabeleireira – Contagem (MG)</p>
+                        </div>
+                    </div>
+                    <div class="testimonial-text">
+                        "Eu trabalho por conta em um salão pequeno e sempre tive vontade de crescer, fazer cursos em outras cidades, atender a domicílio quando possível. Dependendo de Uber e ônibus, eu perdia tempo e dinheiro. Uma moto elétrica seria perfeita, mas banco nenhum levava meu MEI a sério. Na empresa de crédito, a conversa foi diferente. Eles quiseram entender meu negócio, olharam meu faturamento, perguntaram quanto eu podia de verdade colocar por mês sem colocar o salão em risco. Não me julgaram por não ter 'contra-cheque', ouviram a minha realidade. Graças a isso, hoje tenho minha moto elétrica no meu nome. Faço atendimentos em casa, chego mais rápido, consigo participar de cursos e eventos sem depender de ninguém. O financiamento não virou um peso, virou um passo para crescer. Eu indico porque senti <span class="testimonial-highlight">respeito, clareza e apoio</span>, não pressão para assinar."
+                    </div>
+                </div>
+
+                <!-- Depoimento 4 -->
+                <div class="testimonial-card">
+                    <div class="testimonial-header">
+                        <img src="hh13.jpg" alt="Carlos Eduardo" class="testimonial-photo" loading="lazy">
+                        <div class="testimonial-info">
+                            <h4>Carlos Eduardo, 42 anos</h4>
+                            <p>Entregador – Curitiba (PR)</p>
+                        </div>
+                    </div>
+                    <div class="testimonial-text">
+                        "Trabalhei a vida inteira com moto a combustão. Era gasolina, óleo, manutenção… quando somava no fim do mês, quase metade do que eu ganhava ia embora. Eu sabia que a moto elétrica podia mudar isso, mas não tinha dinheiro para comprar à vista e tinha medo de financiamento mal feito. A empresa analisou minha rotina, perguntou quanto eu rodava por dia, quanto eu gastava com combustível e manutenção. Com esses números na mão, eles me mostraram que a parcela da moto elétrica cabia justamente no que eu já gastava todo mês. Isso me deu confiança, porque fez sentido na prática. Hoje rodo o dia inteiro com minha moto elétrica e vejo a diferença no bolso. Gasto muito menos, a moto não quebra como a antiga, e o valor da parcela não me sufoca. Para quem vive na rua como eu, o que conta é <span class="testimonial-highlight">cumprir o combinado</span>. E eles cumpriram tudo que falaram comigo na mesa."
+                    </div>
+                </div>
+
+                <!-- Depoimento 5 -->
+                <div class="testimonial-card">
+                    <div class="testimonial-header">
+                        <img src="m23.jpg" alt="Helena Martins" class="testimonial-photo" loading="lazy">
+                        <div class="testimonial-info">
+                            <h4>Helena Martins, 63 anos</h4>
+                            <p>Professora aposentada – Florianópolis (SC)</p>
+                        </div>
+                    </div>
+                    <div class="testimonial-text">
+                        "Sempre gostei de resolver minhas coisas sozinha, mas com a idade fui pegando mais trânsito e sentindo medo de dirigir carro. Ao mesmo tempo, depender de carona ou de aplicativo para tudo estava me deixando limitada. Vi uma vizinha com moto elétrica e me apaixonei pela ideia. Meu receio era me meter em um financiamento confuso na minha idade. Quando sentei com o consultor da empresa, ele me tratou com uma paciência que eu não via há muito tempo. Explicou cada taxa, cada prazo, fez simulações diferentes e, principalmente, deixou claro o que eu não deveria assumir para não apertar meu orçamento. Fechamos num plano tranquilo, com parcelas que cabem na minha aposentadoria. Hoje vou ao médico, à padaria, ao centro com minha moto elétrica, estaciono fácil, gasto quase nada para carregar e me sinto <span class="testimonial-highlight">livre de novo</span>, sem ficar preocupada se estão tentando levar vantagem por eu ser mais velha."
+                    </div>
+                </div>
+
+                <!-- Depoimento 6 -->
+                <div class="testimonial-card">
+                    <div class="testimonial-header">
+                        <img src="h12.jpg" alt="Pedro Nascimento" class="testimonial-photo" loading="lazy">
+                        <div class="testimonial-info">
+                            <h4>Pedro Nascimento, 69 anos</h4>
+                            <p>Produtor rural – Londrina (PR)</p>
+                        </div>
+                    </div>
+                    <div class="testimonial-text">
+                        "Tenho uma chácara pequena e sempre precisei de um veículo para ir da roça até a cidade, resolver banco, vender produtos na feira, comprar remédio. O antigo transporte já estava ruim, gastando mais em conserto do que valia. Um neto me mostrou as motos elétricas e eu gostei, mas pensei: 'qual banco vai financiar algo assim para alguém da roça com renda variável?' A empresa me escutou. Não foi só papel e número. Expliquei que tinha meses mais fortes e outros mais fracos. Eles procuraram um valor de parcela que coubesse até nos meses ruins, para eu não correr risco de atrasar. Isso mostrou que se preocupavam comigo, não só em fechar o contrato. Hoje uso a moto elétrica todos os dias: dentro da chácara, para ir ao centro, para levar produtos na feira. O custo caiu muito e não fico mais com medo de ficar no meio da estrada por causa de defeito. O crédito que eles me deram foi, na prática, um voto de <span class="testimonial-highlight">confiança e respeito pela minha história de vida</span>."
+                    </div>
+                </div>
+            </div>
+
+            <div style="text-align: center; margin-top: 50px;">
+                <p style="font-size: 18px; color: var(--text-dark); margin-bottom: 20px;">Se você também quer essa tranquilidade,</p>
+                <a href="https://wa.me/5515997392017?text=Olá,%20vi%20a%20página%20de%20motos%20elétricas%20e%20quero%20fazer%20uma%20simulação%20de%20financiamento." class="cta-primary" target="_blank">
+                    💬 Fale com a gente agora pelo WhatsApp
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="faq">
+        <div class="container">
+            <h2>Antes de clicar no WhatsApp, talvez você esteja pensando…</h2>
+
+            <div class="faq-list">
+                <div class="faq-item">
+                    <h3>"E se minha renda for baixa ou variável?"</h3>
+                    <p>A maioria dos nossos clientes não tem salário alto. Por isso, a simulação é feita em cima da <strong>sua realidade</strong>, não em um "padrão de banco". Se a parcela não couber no seu bolso, a gente fala a verdade e não fecha o negócio.</p>
+                </div>
+
+                <div class="faq-item">
+                    <h3>"Sou aposentado(a), consigo mesmo assim?"</h3>
+                    <p>Sim, atendemos muitos aposentados. Vamos analisar seu caso com calma e mostrar as opções compatíveis com a sua aposentadoria – <strong>sempre sujeito à análise de crédito</strong>, sem promessas irreais.</p>
+                </div>
+
+                <div class="faq-item">
+                    <h3>"Tenho medo de juros escondidos."</h3>
+                    <p>Aqui você vê <strong>tudo detalhado</strong>: valor da moto, taxas, juros e valor final. Não trabalhamos com surpresa. Só seguimos adiante se você entender e concordar com cada parte.</p>
+                </div>
+            </div>
+
+            <div style="text-align: center; margin-top: 50px;">
+                <p style="font-size: 18px; color: var(--text-dark); margin-bottom: 20px;">Se ainda ficou qualquer dúvida, a forma mais rápida de resolver é falar direto com a nossa equipe:</p>
+                <a href="https://wa.me/5515997392017?text=Olá,%20vi%20a%20página%20de%20motos%20elétricas%20e%20quero%20fazer%20uma%20simulação%20de%20financiamento." class="cta-primary" target="_blank">
+                    💬 Falar com um consultor agora
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Final -->
+    <section class="cta-final">
+        <div class="container">
+            <h2>Pronto para dar o primeiro passo?</h2>
+            <p>Clique no botão abaixo e comece sua simulação agora mesmo pelo WhatsApp. Sem compromisso, sem pressão.</p>
+            <a href="https://wa.me/5515997392017?text=Olá,%20vi%20a%20página%20de%20motos%20elétricas%20e%20quero%20fazer%20uma%20simulação%20de%20financiamento." class="cta-secondary" target="_blank">
+                💬 Iniciar conversa no WhatsApp
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>© 2025 Motos Elétricas - Crédito Facilitado. Todos os direitos reservados.</p>
+            <p style="margin-top: 10px; font-size: 12px;">*Crédito sujeito à análise. Resultados podem variar conforme o perfil do cliente.</p>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Float Button -->
+    <a href="https://wa.me/5511961091427?text=Olá,%20vi%20a%20página%20de%20motos%20elétricas%20e%20quero%20fazer%20uma%20simulação%20de%20financiamento." class="whatsapp-float" target="_blank" title="Fale conosco no WhatsApp">
+        <svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+            <path d="M16 0c-8.837 0-16 7.163-16 16 0 2.825 0.737 5.607 2.137 8.048l-2.137 7.952 8.188-2.113c2.325 1.288 4.962 1.963 7.812 1.963 8.837 0 16-7.163 16-16s-7.163-16-16-16zM16 29.25c-2.438 0-4.819-0.675-6.912-1.95l-0.5-0.287-4.537 1.175 1.213-4.512-0.325-0.512c-1.4-2.213-2.138-4.775-2.138-7.413 0-7.65 6.225-13.875 13.875-13.875s13.875 6.225 13.875 13.875-6.225 13.875-13.875 13.875zM22.713 19.288c-0.4-0.2-2.363-1.163-2.738-1.3-0.363-0.125-0.625-0.188-0.888 0.2-0.263 0.4-1.013 1.3-1.238 1.563-0.238 0.263-0.463 0.3-0.863 0.1-0.4-0.2-1.688-0.625-3.213-1.988-1.188-1.063-1.988-2.375-2.225-2.775-0.238-0.4-0.025-0.613 0.175-0.813 0.188-0.175 0.4-0.463 0.6-0.688 0.2-0.238 0.263-0.4 0.4-0.663 0.138-0.263 0.063-0.488-0.025-0.688-0.088-0.2-0.888-2.138-1.213-2.925-0.313-0.775-0.638-0.663-0.888-0.675-0.225-0.013-0.488-0.013-0.75-0.013s-0.688 0.1-1.05 0.488c-0.363 0.4-1.375 1.35-1.375 3.288s1.413 3.813 1.613 4.075c0.2 0.263 2.825 4.313 6.85 6.05 0.95 0.413 1.688 0.65 2.263 0.838 0.95 0.3 1.813 0.263 2.5 0.163 0.763-0.113 2.363-0.975 2.7-1.913 0.338-0.95 0.338-1.763 0.238-1.925-0.1-0.175-0.363-0.275-0.763-0.475z"/>
+        </svg>
+    </a>
+
+</body>
+</html>
